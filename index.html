@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovlyGames Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wt-window" id="wt-window">
+    <!-- Windows Terminal Title / Tab Bar -->
+    <header class="wt-titlebar" role="banner">
+      <div class="wt-tabs" id="wt-tabs" role="tablist">
+        <button class="wt-tab active" data-tab="0" role="tab" aria-selected="true" title="MovlyGames Shell">
+          <span class="wt-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14">
+              <rect x="1" y="2" width="14" height="12" rx="2" fill="#2b2b2b" stroke="#60a5fa" stroke-width="1.2"/>
+              <path d="M4 6l2.5 2L4 10" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="7.5" y1="10" x2="11.5" y2="10" stroke="#e5e7eb" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="wt-tab-title">MovlyGames Terminal</span>
+          <span class="wt-tab-close" data-close="0" title="Close tab">&times;</span>
+        </button>
+        <button class="wt-new-tab" id="wt-new-tab" title="New tab (Ctrl+Shift+T)">+</button>
+      </div>
+
+      <div class="wt-window-controls" aria-label="Window controls">
+        <button class="wt-ctrl" id="btn-help" title="Command Reference (type 'help')">?</button>
+        <button class="wt-ctrl" id="btn-fullscreen" title="Toggle Fullscreen (F11)">
+          <svg viewBox="0 0 12 12" width="10" height="10">
+            <rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </button>
+        <button class="wt-ctrl" id="btn-minimize" title="Minimize">
+          <svg viewBox="0 0 12 12" width="10" height="10">
+            <line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </button>
+        <button class="wt-ctrl wt-close" id="btn-close" title="Reset session">
+          <svg viewBox="0 0 12 12" width="10" height="10">
+            <line x1="1.5" y1="1.5" x2="10.5" y2="10.5" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="10.5" y1="1.5" x2="1.5" y2="10.5" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Terminal Viewport -->
+    <main class="wt-viewport" id="wt-viewport" tabindex="0">
+      <div class="wt-output" id="wt-output" aria-live="polite"></div>
+
+      <div class="wt-input-line" id="wt-input-line">
+        <span class="wt-prompt" id="wt-prompt"></span>
+        <span class="wt-input-wrap">
+          <input
+            type="text"
+            id="wt-input"
+            class="wt-input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal command input"
+          />
+          <span class="wt-cursor-ghost" aria-hidden="true"></span>
+        </span>
+      </div>
+    </main>
+
+    <!-- Fullscreen Overlay for interactive tools (top/htop/btop/less) -->
+    <section class="wt-overlay hidden" id="wt-overlay" aria-modal="true" role="dialog">
+      <div class="wt-overlay-header" id="wt-overlay-header"></div>
+      <pre class="wt-overlay-body" id="wt-overlay-body"></pre>
+      <div class="wt-overlay-footer" id="wt-overlay-footer">Press q to quit</div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

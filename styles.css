@@ -1,0 +1,336 @@
+:root {
+  --bg-terminal: #0c0c0c;
+  --bg-titlebar: #1f1f1f;
+  --bg-tab-inactive: #262626;
+  --bg-tab-hover: #2f2f2f;
+  --bg-ctrl-hover: #333333;
+  --bg-close-hover: #c42b1c;
+  --border-subtle: #2d2d2d;
+  --fg-primary: #cccccc;
+  --fg-bright: #f2f2f2;
+  --fg-dim: #767676;
+  --ansi-black: #0c0c0c;
+  --ansi-red: #e74856;
+  --ansi-green: #16c60c;
+  --ansi-yellow: #f9f1a5;
+  --ansi-blue: #3b78ff;
+  --ansi-magenta: #b4009e;
+  --ansi-cyan: #61d6d6;
+  --ansi-white: #f2f2f2;
+  --ansi-bright-blue: #60a5fa;
+  --ansi-bright-green: #4ade80;
+  --ansi-bright-cyan: #67e8f9;
+  --ansi-bright-yellow: #fde047;
+  --font-mono: "Cascadia Mono", "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, Monaco, "Liberation Mono", "Courier New", monospace;
+  --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-terminal);
+  color: var(--fg-primary);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.wt-window {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-terminal);
+  position: relative;
+  user-select: text;
+}
+
+/* Titlebar / Tab Strip */
+.wt-titlebar {
+  height: 36px;
+  min-height: 36px;
+  background: var(--bg-titlebar);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-left: 8px;
+  user-select: none;
+  border-bottom: 1px solid #0c0c0c;
+}
+
+.wt-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wt-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wt-tab {
+  height: 30px;
+  min-width: 185px;
+  max-width: 240px;
+  padding: 0 10px 0 12px;
+  border: none;
+  border-radius: 7px 7px 0 0;
+  background: var(--bg-tab-inactive);
+  color: #a3a3a3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.wt-tab:hover {
+  background: var(--bg-tab-hover);
+  color: #e5e5e5;
+}
+
+.wt-tab.active {
+  background: var(--bg-terminal);
+  color: var(--fg-bright);
+  height: 31px;
+  margin-bottom: -1px;
+}
+
+.wt-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wt-tab-title {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wt-tab-close {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  color: #9ca3af;
+}
+
+.wt-tab-close:hover {
+  background: #3d3d3d;
+  color: #ffffff;
+}
+
+.wt-new-tab {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  margin-bottom: 2px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #d4d4d4;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wt-new-tab:hover {
+  background: var(--bg-ctrl-hover);
+}
+
+/* Window Controls */
+.wt-window-controls {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.wt-ctrl {
+  width: 46px;
+  border: none;
+  background: transparent;
+  color: #d4d4d4;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s ease;
+}
+
+.wt-ctrl:hover {
+  background: var(--bg-ctrl-hover);
+  color: #ffffff;
+}
+
+.wt-ctrl.wt-close:hover {
+  background: var(--bg-close-hover);
+  color: #ffffff;
+}
+
+/* Terminal Viewport */
+.wt-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 28px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--fg-primary);
+  outline: none;
+  cursor: text;
+}
+
+.wt-viewport::-webkit-scrollbar {
+  width: 10px;
+}
+
+.wt-viewport::-webkit-scrollbar-track {
+  background: #0c0c0c;
+}
+
+.wt-viewport::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border: 2px solid #0c0c0c;
+  border-radius: 6px;
+}
+
+.wt-viewport::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+.wt-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 1.2em;
+}
+
+.wt-input-line {
+  display: flex;
+  align-items: baseline;
+  margin-top: 2px;
+  min-height: 1.42em;
+}
+
+.wt-prompt {
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+.wt-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.wt-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg-bright);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.42;
+  caret-color: var(--fg-bright);
+}
+
+/* ANSI Helper Classes */
+.c-dim { color: var(--fg-dim); }
+.c-white { color: var(--ansi-white); }
+.c-red { color: var(--ansi-red); }
+.c-green { color: var(--ansi-green); }
+.c-bgreen { color: var(--ansi-bright-green); }
+.c-yellow { color: var(--ansi-yellow); }
+.c-byellow { color: var(--ansi-bright-yellow); }
+.c-blue { color: var(--ansi-blue); }
+.c-bblue { color: var(--ansi-bright-blue); }
+.c-magenta { color: var(--ansi-magenta); }
+.c-cyan { color: var(--ansi-cyan); }
+.c-bcyan { color: var(--ansi-bright-cyan); }
+.c-bold { font-weight: 700; }
+.c-bg-blue { background: #1e40af; color: #ffffff; padding: 0 4px; }
+.c-bg-green { background: #166534; color: #ffffff; padding: 0 4px; }
+.c-bg-red { background: #991b1b; color: #ffffff; padding: 0 4px; }
+
+/* Interactive Overlay (top / htop / btop / less) */
+.wt-overlay {
+  position: absolute;
+  inset: 36px 0 0 0;
+  background: #0a0d12;
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.wt-overlay.hidden {
+  display: none;
+}
+
+.wt-overlay-header {
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 4px 12px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+.wt-overlay-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.wt-overlay-footer {
+  background: #1f2937;
+  color: #d1d5db;
+  padding: 4px 12px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .wt-tab {
+    min-width: 130px;
+  }
+  .wt-viewport {
+    font-size: 13px;
+    padding: 10px 10px 24px;
+  }
+  .wt-input {
+    font-size: 13px;
+  }
+}
